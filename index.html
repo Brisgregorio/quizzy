@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#263d2e">
+  <title>Qüizzy | Filosofía del Arte</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Qüizzy, inicio"><span class="brand-mark">✦</span><span>QÜIZZY <small>EL GABINETE DE LAS IDEAS</small></span></a>
+    <div class="top-actions">
+      <span class="player-pill" id="playerName" hidden></span>
+      <button class="icon-btn" id="logoutBtn" hidden>↪ <span>Cerrar sesión</span></button>
+      <button class="icon-btn" id="musicBtn" title="Activar o desactivar música" aria-label="Música">♫ <span>Música</span></button>
+      <button class="icon-btn" id="soundBtn" title="Activar o desactivar efectos" aria-label="Sonidos">🔔 <span>Sonidos</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section id="auth" class="screen active">
+      <div class="auth-grid">
+        <div class="auth-card">
+          <div class="eyebrow"><span></span> ACCESO AL GABINETE</div>
+          <h2>Bienvenido a Qüizzy</h2>
+          <p class="auth-lead">Crea tu cuenta o inicia sesión para conservar tus monedas y comodines.</p>
+          <label for="username">Nombre de usuario</label>
+          <input id="username" class="auth-input" type="text" autocomplete="username" maxlength="24" placeholder="Ej. Explorador">
+          <label for="password">Contraseña</label>
+          <div class="password-row">
+            <input id="password" class="auth-input" type="password" autocomplete="current-password" maxlength="64" placeholder="Tu contraseña">
+            <button id="togglePassword" type="button" class="password-toggle" aria-label="Mostrar contraseña">Mostrar</button>
+          </div>
+          <div id="authMessage" class="auth-message" aria-live="polite"></div>
+          <div class="auth-actions">
+            <button class="primary-btn" id="loginBtn">Iniciar sesión</button>
+            <button class="secondary-btn" id="registerBtn">Crear cuenta</button>
+          </div>
+        </div>
+        <div class="auth-aurelio" aria-label="Aurelio, el búho guía">
+          <div class="auth-sun"></div>
+          <div class="auth-owl">🦉</div>
+          <div class="speech auth-speech">¡Tu aventura te espera!</div>
+        </div>
+      </div>
+    </section>
+    <section id="welcome" class="screen">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow"><span></span> EXPERIENCIA INTERACTIVA · FILOSOFÍA</div>
+          <h1>El arte guarda<br><em>más de un secreto.</em></h1>
+          <p class="lead">Cruza las puertas de un museo olvidado, conoce a los grandes pensadores y demuestra cuánto sabes sobre el arte y la filosofía.</p>
+          <div class="hero-actions">
+            <button class="primary-btn" id="startBtn">Comenzar aventura <span>➜</span></button>
+            <button class="text-btn" id="howBtn">¿Cómo se juega?</button>
+          </div>
+          <div class="hero-meta"><span>✧ 20 preguntas</span><span>◷ Retos contra reloj</span><span>♜ 4 salas temáticas</span></div>
+        </div>
+        <div class="museum-scene">
+          <div class="sun-disc"></div><div class="arch arch-back"></div><div class="arch arch-front"></div>
+          <div class="shelf shelf-left"><i></i><i></i><i></i></div>
+          <div class="painting"><div class="painting-art">✺</div></div>
+          <div class="plant">♧</div>
+          <div class="owl" aria-label="Aurelio, el búho guía"><div class="owl-ear left"></div><div class="owl-ear right"></div><div class="owl-body"><div class="owl-eye e1"><b></b></div><div class="owl-eye e2"><b></b></div><div class="beak"></div><div class="bowtie">◆</div></div><div class="owl-feet">⌁</div></div>
+          <div class="speech">¡Te estaba esperando, explorador!</div>
+          <div class="scene-plaque">MUSEO DE LAS IDEAS <small>EST. · 1876</small></div>
+        </div>
+      </div>
+      <div class="welcome-bottom"><span>UNA AVENTURA PARA APRENDER</span><span>✦</span><span>OBSERVA · PIENSA · RESPONDE</span></div>
+    </section>
+
+    <section id="instructions" class="screen">
+      <div class="panel narrow">
+        <button class="back-btn" data-back>← Volver</button>
+        <div class="eyebrow">ANTES DE ENTRAR</div><h2>Reglas del gabinete</h2>
+        <div class="rule-list">
+          <div><b>01</b><span><strong>Usa tus comodines a tiempo</strong><small>Mientras corre el temporizador puedes usar hasta tres comodines comprados de tu inventario.</small></span></div>
+          <div><b>02</b><span><strong>Cuida el tiempo</strong><small>Tienes 25 segundos por pregunta, o 35 si usas Tiempo extra.</small></span></div>
+          <div><b>03</b><span><strong>Gana recompensas</strong><small>Los aciertos suman puntos, monedas y rachas. El comodín Duplicar puntos duplica la puntuación del acierto, no las monedas.</small></span></div>
+          <div><b>04</b><span><strong>Acepta las consecuencias</strong><small>Un error o tiempo agotado resta 30 puntos. La protección evita esa penalización una vez si respondes incorrectamente.</small></span></div>
+          <div><b>05</b><span><strong>Usa los comodines con cuidado</strong><small>Los comprados quedan en el inventario hasta usarse y cada tipo tiene cinco preguntas de reutilización.</small></span></div>
+          <div><b>06</b><span><strong>Guarda tu progreso</strong><small>Tu cuenta conserva sus monedas e inventario. Una nueva partida reinicia puntos, racha y progreso de preguntas.</small></span></div>
+        </div>
+        <button class="primary-btn full" id="instructionsStart">¡Entendido, vamos! ➜</button>
+      </div>
+    </section>
+
+    <section id="game" class="screen">
+      <div class="game-head">
+        <div><div class="eyebrow" id="roomEyebrow">SALA I · LOS ORÍGENES</div><h2 id="roomTitle">La primera huella</h2></div>
+        <div class="stats">
+          <div class="stat"><small>PUNTOS</small><b id="score">0000</b></div>
+          <div class="stat"><small>MONEDAS</small><b id="coins">0 ◈</b></div>
+        </div>
+      </div>
+      <div class="progress-wrap"><div class="progress-label"><span id="questionCount">PREGUNTA 1 DE 20</span><span id="progressPercent">5%</span></div><div class="progress-track"><div id="progressBar"></div></div></div>
+      <div class="game-layout">
+        <aside class="guide-card">
+          <div class="guide-avatar"><div class="mini-owl">🦉</div><span class="spark">✦</span></div>
+          <h3>Aurelio</h3><span class="guide-role">GUARDIÁN DEL SABER</span>
+          <p id="guideMessage">¡Vamos! Cada respuesta abre una nueva puerta del conocimiento.</p>
+          <div class="combo" id="combo">RACHA <b>×0</b></div>
+          <div class="room-stamp">✧<small>ARCHIVO<br>FILOSÓFICO</small></div>
+        </aside>
+        <div class="question-card">
+          <div class="question-top"><span class="category-tag" id="category">CONCEPTOS FUNDAMENTALES</span><div class="timer"><span>◷</span><b id="timer">25</b><small>SEG</small></div></div>
+          <div class="question-number" id="qNumber">01</div>
+          <h3 id="questionText">¿Qué es el arte?</h3>
+          <div class="answers" id="answers"></div>
+          <div class="feedback" id="feedback" aria-live="polite"></div>
+          <div class="question-footer"><span>✦ PIENSA ANTES DE ELEGIR</span><span id="hintText">UNA SOLA RESPUESTA ES CORRECTA</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="roomResult" class="screen">
+      <div class="panel result-panel">
+        <div class="result-icon" id="roomIcon">🏛️</div><div class="eyebrow">SALA COMPLETADA</div>
+        <h2 id="roomResultTitle">¡Has superado la sala!</h2><p id="roomResultText">Tus conocimientos han iluminado este lugar.</p>
+        <div class="result-stats"><div><b id="roomCorrect">0/5</b><small>ACIERTOS</small></div><div><b id="roomPoints">0</b><small>PUNTOS GANADOS</small></div><div><b id="roomCoins">0</b><small>MONEDAS</small></div></div>
+        <div class="seal" id="roomSeal">✦ SELLO DEL SABER ✦</div>
+        <button class="primary-btn" id="nextRoomBtn">Continuar explorando ➜</button>
+      </div>
+    </section>
+
+    <section id="final" class="screen">
+      <div class="panel final-panel">
+        <div class="final-crown">♛</div><div class="eyebrow">FIN DE LA EXPEDICIÓN</div>
+        <h2 id="finalTitle">¡El museo vuelve a brillar!</h2>
+        <p id="finalText">Has recorrido las salas y reunido nuevos conocimientos sobre el arte y la filosofía.</p>
+        <div class="final-score"><small>PUNTUACIÓN FINAL</small><strong id="finalScore">0000</strong><span>puntos</span></div>
+        <div class="final-stats"><div><b id="finalCorrect">0/20</b><small>RESPUESTAS CORRECTAS</small></div><div><b id="finalCoins">0</b><small>MONEDAS</small></div><div><b id="finalAccuracy">0%</b><small>PRECISIÓN</small></div></div>
+        <div class="badge-row" id="badges"></div>
+        <div class="final-actions"><button class="primary-btn" id="restartBtn">Volver a jugar ↻</button><button class="secondary-btn" id="reviewBtn">Repasar respuestas</button></div>
+      </div>
+    </section>
+
+    <section id="review" class="screen">
+      <div class="panel review-panel"><button class="back-btn" id="reviewBack">← Resultados</button><div class="eyebrow">BIBLIOTECA DE REPASO</div><h2>Lo que aprendiste</h2><div id="reviewList" class="review-list"></div><button class="primary-btn full" id="reviewRestart">Jugar otra vez ↻</button></div>
+    </section>
+  </main>
+  <footer><span>EL GABINETE DE LAS IDEAS</span><span>FILOSOFÍA DEL ARTE · UNA AVENTURA INTERACTIVA</span><span>✧ 2026 ✧</span></footer>
+  <div id="toast" class="toast" role="status"></div>
+  <div id="shopModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="shopTitle" hidden>
+    <div class="shop-modal">
+      <button id="closeShop" class="modal-close" type="button" aria-label="Cerrar tienda">×</button>
+      <div class="eyebrow">CANJEA TUS RECOMPENSAS</div>
+      <h2 id="shopTitle">Tienda del Gabinete</h2>
+      <p class="shop-description">Canjea tus monedas por ventajas para tu próxima pregunta.</p>
+      <div class="shop-balance">SALDO <b id="shopCoins">0 ◈</b></div>
+      <div id="shopCatalog" class="shop-catalog"></div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
